@@ -98,5 +98,5 @@ ballet_estimate/
 ## Notes
 
 - Uses `opencv-python-headless` to avoid display dependency issues on macOS servers
-- MediaPipe 0.10.9 is pinned — newer versions (0.10.14+) removed the `solutions` API
+- MediaPipe is pinned to `==0.10.9` in `requirements.txt` — newer versions (0.10.14+) removed the `solutions` API used by this app
 - Runs natively on Apple Silicon (M-series) via ARM wheels
