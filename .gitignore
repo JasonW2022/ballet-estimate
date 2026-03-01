@@ -1,0 +1,9 @@
+venv/
+uploads/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.DS_Store
+/tmp/

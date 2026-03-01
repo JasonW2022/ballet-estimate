@@ -1,0 +1,347 @@
+/* =====================================================================
+   Ballet Pose Analyzer — Stylesheet
+   Dark ballet-inspired aesthetic (deep navy / charcoal)
+   ===================================================================== */
+
+:root {
+  --bg:          #0d1117;
+  --surface:     #161b22;
+  --surface2:    #1e2530;
+  --border:      #30363d;
+  --accent:      #c49a6c;   /* warm gold – ballet ribbon */
+  --accent2:     #8fa8d4;   /* soft blue */
+  --text:        #e6edf3;
+  --text-muted:  #8b949e;
+  --good:        #3fb950;
+  --warn:        #d29922;
+  --neutral:     #6e7681;
+  --error-bg:    #2d0f0f;
+  --error-border:#f85149;
+  --radius:      10px;
+  --radius-lg:   18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------
+   Header
+------------------------------------------------------------------ */
+header {
+  text-align: center;
+  padding: 3rem 1rem 1.5rem;
+  background: linear-gradient(180deg, #0a0f18 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+header .subtitle {
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+/* ------------------------------------------------------------------
+   Main
+------------------------------------------------------------------ */
+main {
+  flex: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------
+   Drop Zone
+------------------------------------------------------------------ */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+}
+
+.drop-zone:hover,
+.drop-zone:focus,
+.drop-zone.dragover {
+  border-color: var(--accent);
+  background: var(--surface2);
+}
+
+.drop-icon  { font-size: 3rem; margin-bottom: 0.75rem; }
+.drop-primary { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.drop-secondary { color: var(--text-muted); margin-top: 0.25rem; }
+.drop-hint {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--neutral);
+  letter-spacing: 0.03em;
+}
+
+/* ------------------------------------------------------------------
+   Preview
+------------------------------------------------------------------ */
+.preview-area {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+#preview-img {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  object-fit: contain;
+}
+
+.video-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.video-icon { font-size: 1.5rem; }
+
+/* ------------------------------------------------------------------
+   Buttons
+------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: opacity 0.15s, transform 0.1s;
+  padding: 0.65rem 1.5rem;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #0d1117;
+}
+.btn-primary:not(:disabled):hover { opacity: 0.88; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+.analyze-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(0,0,0,0.25);
+  border-top-color: #0d1117;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------------------
+   Error box
+------------------------------------------------------------------ */
+.error-box {
+  margin-top: 1.25rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.2rem;
+  color: #ff7b72;
+  font-size: 0.95rem;
+}
+
+/* ------------------------------------------------------------------
+   Results
+------------------------------------------------------------------ */
+.results {
+  margin-top: 2.5rem;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 2rem 0 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Score circle */
+.score-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.score-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0deg, var(--surface2) 0deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 0 4px var(--border);
+}
+
+/* Inner mask */
+.score-circle::after {
+  content: '';
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+#score-value {
+  position: relative;
+  z-index: 1;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.score-meta { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+
+.grade-badge {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.video-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------
+   Metrics Grid
+------------------------------------------------------------------ */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.metric-card.good   { border-left: 3px solid var(--good); }
+.metric-card.needs_improvement { border-left: 3px solid var(--warn); }
+.metric-card.not_detected { border-left: 3px solid var(--neutral); }
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.metric-icon { font-size: 1.1rem; }
+
+.metric-comment {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.metric-score {
+  font-size: 0.78rem;
+  color: var(--neutral);
+  margin-top: 0.2rem;
+}
+
+/* ------------------------------------------------------------------
+   Suggestions
+------------------------------------------------------------------ */
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-left: 1.4rem;
+}
+
+.suggestions-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------
+   Footer
+------------------------------------------------------------------ */
+footer {
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 0.78rem;
+  color: var(--neutral);
+  border-top: 1px solid var(--border);
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+------------------------------------------------------------------ */
+.hidden { display: none !important; }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ballet Pose Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Ballet Pose Analyzer</h1>
+    <p class="subtitle">AI-powered feedback for dancers</p>
+  </header>
+
+  <main>
+    <!-- Upload Area -->
+    <section class="upload-section">
+      <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Upload dance photo or video">
+        <div class="drop-icon">&#127916;</div>
+        <p class="drop-primary">Drag &amp; drop your file here</p>
+        <p class="drop-secondary">or click to browse</p>
+        <p class="drop-hint">JPG &middot; PNG (max 5&thinsp;MB) &nbsp;|&nbsp; MP4 (max 10&thinsp;MB, max 10&thinsp;s)</p>
+        <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.mp4" hidden />
+      </div>
+
+      <!-- Preview -->
+      <div id="preview-area" class="preview-area hidden">
+        <img id="preview-img" src="" alt="Preview" class="hidden" />
+        <div id="preview-video-info" class="video-info hidden">
+          <span class="video-icon">&#127916;</span>
+          <span id="preview-filename"></span>
+        </div>
+        <button id="clear-btn" class="btn btn-ghost" type="button">&#10005; Clear</button>
+      </div>
+    </section>
+
+    <!-- Error Display -->
+    <div id="error-box" class="error-box hidden" role="alert"></div>
+
+    <!-- Analyze Button -->
+    <div class="analyze-row">
+      <button id="analyze-btn" class="btn btn-primary" type="button" disabled>
+        <span id="btn-text">Analyze Pose</span>
+        <span id="btn-spinner" class="spinner hidden"></span>
+      </button>
+    </div>
+
+    <!-- Results Panel -->
+    <section id="results" class="results hidden">
+      <!-- Score Badge -->
+      <div class="score-section">
+        <div class="score-circle" id="score-circle">
+          <span id="score-value">--</span>
+        </div>
+        <div class="score-meta">
+          <div class="grade-badge" id="grade-badge">--</div>
+          <div id="video-stats" class="video-stats hidden">
+            <span id="frames-stat"></span>
+            <span id="consistency-stat"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics Grid -->
+      <h2 class="section-title">Pose Metrics</h2>
+      <div id="metrics-grid" class="metrics-grid"></div>
+
+      <!-- Suggestions -->
+      <h2 class="section-title">Suggestions</h2>
+      <ol id="suggestions-list" class="suggestions-list"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Powered by MediaPipe &amp; Flask &nbsp;&bull;&nbsp; Ballet Pose Analyzer</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
